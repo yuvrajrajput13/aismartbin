@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBin AI — Smarter Bins, Cleaner Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="./css/main.css">
+
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-city"></div>
+<div class="bg-overlay"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<canvas id="particles"></canvas>
+
+<div class="wrapper">
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-recycle"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">SmartBin <span>AI</span></span>
+        <span class="brand-sub">AI-Powered Waste Management System</span>
+      </div>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+      <li><a href="#" onclick="showPage('features',this)">Features</a></li>
+      <li><a href="#" onclick="showPage('howitworks',this)">How It Works</a></li>
+      <li><a href="#" onclick="showPage('impact',this)">Impact</a></li>
+      <li><a href="#" onclick="showPage('about',this)">About Us</a></li>
+      <li><a href="#" class="nav-login" onclick="showPage('home',this);return false;">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+  <!-- ══ HOME PAGE ══ -->
+  <div id="page-home" class="page-section" style="display:contents;">
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Smarter Bins<br><span class="gradient-word">Cleaner Future</span></h1>
+      <p>AI and IoT powered solution for real-time waste monitoring, smart alerts and efficient waste management.</p>
+
+      <!-- FEATURES -->
+      <div class="features">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fas fa-chart-line"></i></div>
+          <span class="feat-label">Real-time Monitoring</span>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fas fa-brain"></i></div>
+          <span class="feat-label">AI Powered Detection</span>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fas fa-bell"></i></div>
+          <span class="feat-label">Instant Alerts</span>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fas fa-leaf"></i></div>
+          <span class="feat-label">Cleaner Environment</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BINS -->
+    <section class="bins-section">
+      <div class="bins-row">
+
+        <!-- Bin 1 — Green 20% -->
+        <div class="bin-container">
+          <div class="bin-wrap">
+            <svg class="bin-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b1body" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0d2e1a"/>
+                  <stop offset="1" stop-color="#071a10"/>
+                </linearGradient>
+                <linearGradient id="b1lid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1a4a28"/>
+                  <stop offset="1" stop-color="#0d2e1a"/>
+                </linearGradient>
+                <filter id="glow1">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Lid -->
+              <rect x="10" y="18" width="100" height="18" rx="8" fill="url(#b1lid)" stroke="#00ff88" stroke-width="1.2" opacity="0.9"/>
+              <rect x="44" y="10" width="32" height="12" rx="4" fill="#0d2e1a" stroke="#00ff88" stroke-width="1"/>
+              <!-- Body -->
+              <rect x="14" y="34" width="92" height="108" rx="12" fill="url(#b1body)" stroke="#00ff88" stroke-width="1.2"/>
+              <!-- Fill indicator bg -->
+              <rect x="20" y="90" width="80" height="44" rx="6" fill="rgba(0,0,0,0.3)"/>
+              <!-- Green fill level 20% -->
+              <rect x="20" y="120" width="80" height="14" rx="6" fill="rgba(0,255,136,0.12)"/>
+              <rect x="20" y="120" width="16" height="14" rx="4" fill="#00ff88" opacity="0.8"/>
+              <!-- Neon strip top -->
+              <rect x="14" y="35" width="92" height="3" rx="2" fill="#00ff88" opacity="0.7" filter="url(#glow1)"/>
+              <!-- Neon strip bottom -->
+              <rect x="14" y="138" width="92" height="2.5" rx="2" fill="#00ff88" opacity="0.5"/>
+              <!-- Side glow lines -->
+              <rect x="14" y="60" width="3" height="60" rx="2" fill="#00ff88" opacity="0.25"/>
+              <rect x="103" y="60" width="3" height="60" rx="2" fill="#00ff88" opacity="0.25"/>
+              <!-- Recycle icon -->
+              <text x="60" y="110" text-anchor="middle" font-size="22" fill="#00ff88" opacity="0.65" font-family="FontAwesome">♻</text>
+              <!-- Ground reflection -->
+              <ellipse cx="60" cy="148" rx="44" ry="6" fill="#00ff88" opacity="0.12"/>
+            </svg>
+          </div>
+          <div class="bin-data">
+            <div class="bin-pct" style="color:#00ff88;">20%</div>
+            <div class="bin-bar-wrap"><div class="bin-bar" style="width:20%;background:linear-gradient(90deg,#00ff88,#00ffcc);box-shadow:0 0 8px #00ff88;"></div></div>
+            <div class="bin-lbl">Fill Level</div>
+          </div>
+        </div>
+
+        <!-- Bin 2 — Yellow 65% -->
+        <div class="bin-container">
+          <div class="bin-wrap">
+            <svg class="bin-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b2body" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a2000"/>
+                  <stop offset="1" stop-color="#1a1500"/>
+                </linearGradient>
+                <linearGradient id="b2lid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4a3800"/>
+                  <stop offset="1" stop-color="#2a2000"/>
+                </linearGradient>
+                <filter id="glow2">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect x="10" y="18" width="100" height="18" rx="8" fill="url(#b2lid)" stroke="#ffcc00" stroke-width="1.2" opacity="0.9"/>
+              <rect x="44" y="10" width="32" height="12" rx="4" fill="#2a2000" stroke="#ffcc00" stroke-width="1"/>
+              <rect x="14" y="34" width="92" height="108" rx="12" fill="url(#b2body)" stroke="#ffcc00" stroke-width="1.2"/>
+              <rect x="20" y="72" width="80" height="62" rx="6" fill="rgba(0,0,0,0.3)"/>
+              <rect x="20" y="120" width="80" height="14" rx="6" fill="rgba(255,204,0,0.12)"/>
+              <rect x="20" y="120" width="52" height="14" rx="4" fill="#ffcc00" opacity="0.8"/>
+              <rect x="14" y="35" width="92" height="3" rx="2" fill="#ffcc00" opacity="0.7" filter="url(#glow2)"/>
+              <rect x="14" y="138" width="92" height="2.5" rx="2" fill="#ffcc00" opacity="0.5"/>
+              <rect x="14" y="60" width="3" height="60" rx="2" fill="#ffcc00" opacity="0.25"/>
+              <rect x="103" y="60" width="3" height="60" rx="2" fill="#ffcc00" opacity="0.25"/>
+              <text x="60" y="110" text-anchor="middle" font-size="22" fill="#ffcc00" opacity="0.65" font-family="FontAwesome">♻</text>
+              <ellipse cx="60" cy="148" rx="44" ry="6" fill="#ffcc00" opacity="0.12"/>
+            </svg>
+          </div>
+          <div class="bin-data">
+            <div class="bin-pct" style="color:#ffcc00;">65%</div>
+            <div class="bin-bar-wrap"><div class="bin-bar" style="width:65%;background:linear-gradient(90deg,#ffcc00,#ffdd44);box-shadow:0 0 8px #ffcc00;"></div></div>
+            <div class="bin-lbl">Fill Level</div>
+          </div>
+        </div>
+
+        <!-- Bin 3 — Red 95% -->
+        <div class="bin-container">
+          <div class="bin-wrap">
+            <svg class="bin-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b3body" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2e0a0a"/>
+                  <stop offset="1" stop-color="#1a0505"/>
+                </linearGradient>
+                <linearGradient id="b3lid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4a1010"/>
+                  <stop offset="1" stop-color="#2e0a0a"/>
+                </linearGradient>
+                <filter id="glow3">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect x="10" y="18" width="100" height="18" rx="8" fill="url(#b3lid)" stroke="#ff3355" stroke-width="1.2" opacity="0.9"/>
+              <rect x="44" y="10" width="32" height="12" rx="4" fill="#2e0a0a" stroke="#ff3355" stroke-width="1"/>
+              <rect x="14" y="34" width="92" height="108" rx="12" fill="url(#b3body)" stroke="#ff3355" stroke-width="1.2"/>
+              <rect x="20" y="42" width="80" height="92" rx="6" fill="rgba(255,51,85,0.12)"/>
+              <rect x="20" y="120" width="80" height="14" rx="6" fill="rgba(255,51,85,0.12)"/>
+              <rect x="20" y="120" width="76" height="14" rx="4" fill="#ff3355" opacity="0.8"/>
+              <rect x="14" y="35" width="92" height="3" rx="2" fill="#ff3355" opacity="0.7" filter="url(#glow3)"/>
+              <rect x="14" y="138" width="92" height="2.5" rx="2" fill="#ff3355" opacity="0.5"/>
+              <rect x="14" y="60" width="3" height="60" rx="2" fill="#ff3355" opacity="0.25"/>
+              <rect x="103" y="60" width="3" height="60" rx="2" fill="#ff3355" opacity="0.25"/>
+              <!-- Alarm pulse dot -->
+              <circle cx="100" cy="50" r="5" fill="#ff3355" opacity="0.9">
+                <animate attributeName="opacity" values="0.9;0.2;0.9" dur="0.8s" repeatCount="indefinite"/>
+                <animate attributeName="r" values="5;8;5" dur="0.8s" repeatCount="indefinite"/>
+              </circle>
+              <text x="60" y="110" text-anchor="middle" font-size="22" fill="#ff3355" opacity="0.65" font-family="FontAwesome">♻</text>
+              <ellipse cx="60" cy="148" rx="44" ry="6" fill="#ff3355" opacity="0.12"/>
+            </svg>
+          </div>
+          <div class="bin-data">
+            <div class="bin-pct" style="color:#ff3355;">95%</div>
+            <div class="bin-bar-wrap"><div class="bin-bar" style="width:95%;background:linear-gradient(90deg,#ff3355,#ff6677);box-shadow:0 0 8px #ff3355;"></div></div>
+            <div class="bin-lbl">Fill Level</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-panel">
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-trash-alt"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">2,457</span>
+          <span class="stat-desc">Smart Bins</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">348</span>
+          <span class="stat-desc">Active Locations</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">12.8K</span>
+          <span class="stat-desc">Collections</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-leaf"></i></div>
+        <div class="stat-info">
+          <span class="stat-num">5.3 Tons</span>
+          <span class="stat-desc">Waste Recycled</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="login-col">
+      <div class="login-card">
+        <div class="card-top">
+          <div class="card-avatar">
+            <i class="fas fa-recycle"></i>
+          </div>
+          <h2 class="card-title">Welcome Back!</h2>
+          <p class="card-sub">Login to your SmartBin AI dashboard</p>
+        </div>
+
+        <div class="form-group">
+          <div class="input-wrap">
+            <i class="fas fa-user input-icon" style="left:14px;z-index:1;"></i>
+            <input type="text" placeholder="Email or Username" autocomplete="username">
+          </div>
+          <div class="input-wrap">
+            <i class="fas fa-lock input-icon" style="left:14px;z-index:1;"></i>
+            <input type="password" id="pwdInput" placeholder="Password" autocomplete="current-password">
+            <button class="eye-btn" id="eyeBtn" type="button" tabindex="-1">
+              <i class="fas fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="remember">
+            <input type="checkbox">
+            <div class="check-box"><i class="fas fa-check"></i></div>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button class="btn-login" type="button" onclick="opendash()">
+          Login <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="divider">OR</div>
+
+        <button class="btn-google" type="button">
+          <div class="google-icon">G</div>
+          Login with Google
+        </button>
+
+        <p class="card-footer">Don't have an account? <a href="#">Sign Up</a></p>
+      </div>
+    </div>
+
+  </div><!-- end #page-home -->
+
+  <!-- LOGIN CARD — shown only on home, part of home grid layout -->
+  <div class="login-col" id="login-col-home">
+    <div class="login-card">
+      <div class="card-top">
+        <div class="card-avatar"><i class="fas fa-recycle"></i></div>
+        <h2 class="card-title">Welcome Back!</h2>
+        <p class="card-sub">Login to your SmartBin AI dashboard</p>
+      </div>
+      <div class="form-group">
+        <div class="input-wrap">
+          <i class="fas fa-user input-icon" style="left:14px;z-index:1;"></i>
+          <input type="email" placeholder="Email or Username" autocomplete="username" required>
+        </div>
+        <div class="input-wrap">
+          <i class="fas fa-lock input-icon" style="left:14px;z-index:1;"></i>
+          <input type="password" id="pwdInput" placeholder="Password" autocomplete="current-password" required> 
+          <button class="eye-btn" id="eyeBtn" type="button" tabindex="-1">
+            <i class="fas fa-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="remember">
+          <input type="checkbox">
+          <div class="check-box"><i class="fas fa-check"></i></div>
+          Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+      </div>
+      <button class="btn-login" type="button" onclick="dashopen()">Login <i class="fas fa-arrow-right"></i></button>
+      <div class="divider">OR</div>
+      <button class="btn-google" type="button">
+        <div class="google-icon">G</div>
+        Login with Google
+      </button>
+      <p class="card-footer">Don't have an account? <a href="#">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- ══ FEATURES PAGE ══ -->
+  <div id="page-features" class="page-section inner-page" style="display:none;">
+    <div class="inner-hero">
+      <div class="inner-tag"><i class="fas fa-star"></i> Features</div>
+      <h2>Why <span class="g">SmartBin AI?</span></h2>
+      <p>SmartBin AI was built to address one of the most pressing urban challenges — inefficient waste management. By combining IoT sensors with Artificial Intelligence, this system makes waste collection smarter, automated, and environmentally responsible.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-big-card">
+        <div class="fbig-icon" style="background:rgba(0,255,136,0.12);border-color:rgba(0,255,136,0.3);color:#00ff88;"><i class="fas fa-chart-line"></i></div>
+        <h3>Real-Time Monitoring</h3>
+        <p>Every bin's fill level is tracked second by second. Live data streams directly to the dashboard — no manual inspection or guesswork required.</p>
+      </div>
+      <div class="feat-big-card">
+        <div class="fbig-icon" style="background:rgba(0,229,255,0.1);border-color:rgba(0,229,255,0.3);color:#00e5ff;"><i class="fas fa-brain"></i></div>
+        <h3>AI Powered Detection</h3>
+        <p>Our AI model identifies the type of waste — plastic, organic, or hazardous — and automatically guides it into the correct compartment without any human intervention.</p>
+      </div>
+      <div class="feat-big-card">
+        <div class="fbig-icon" style="background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.3);color:#ffcc00;"><i class="fas fa-bell"></i></div>
+        <h3>Instant Smart Alerts</h3>
+        <p>When a bin exceeds 80% capacity, sanitation workers receive an automatic SMS and app notification — ensuring overflows are prevented before they happen.</p>
+      </div>
+      <div class="feat-big-card">
+        <div class="fbig-icon" style="background:rgba(255,51,85,0.1);border-color:rgba(255,51,85,0.3);color:#ff3355;"><i class="fas fa-route"></i></div>
+        <h3>Smart Route Optimization</h3>
+        <p>AI generates optimized collection routes for trucks, directing them only to bins that need emptying — saving fuel, reducing travel time, and cutting operational costs.</p>
+      </div>
+      <div class="feat-big-card">
+        <div class="fbig-icon" style="background:rgba(0,255,136,0.12);border-color:rgba(0,255,136,0.3);color:#00ff88;"><i class="fas fa-leaf"></i></div>
+        <h3>Environment Impact Tracker</h3>
+        <p>Track how much waste has been recycled and how much CO₂ emission has been prevented — all visible on the real-time dashboard, contributing to a cleaner city.</p>
+      </div>
+      <div class="feat-big-card">
+        <div class="fbig-icon" style="background:rgba(0,229,255,0.1);border-color:rgba(0,229,255,0.3);color:#00e5ff;"><i class="fas fa-wifi"></i></div>
+        <h3>IoT Connected Bins</h3>
+        <p>Each bin is equipped with an ultrasonic sensor, GSM module, and solar panel — connected to the internet 24/7 and fully operational without an external power supply.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HOW IT WORKS PAGE ══ -->
+  <div id="page-howitworks" class="page-section inner-page" style="display:none;">
+    <div class="inner-hero">
+      <div class="inner-tag"><i class="fas fa-cogs"></i> How It Works</div>
+      <h2>How Does Waste <span class="g">Get Separated?</span></h2>
+      <p>SmartBin AI follows a 4-step intelligent process — from sensing to collection, everything is fully automated.</p>
+    </div>
+    <div class="steps-container">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-camera"></i></div>
+        <h3>AI Camera Scan</h3>
+        <p>When waste is placed above the bin, the built-in camera captures an image. The AI model instantly classifies it as <strong>Plastic, Organic, Metal, or Hazardous.</strong></p>
+        <div class="step-tags">
+          <span class="stag green">Plastic ♻</span>
+          <span class="stag yellow">Organic 🌿</span>
+          <span class="stag red">Hazardous ⚠</span>
+          <span class="stag cyan">Metal 🔩</span>
+        </div>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-sort-amount-down"></i></div>
+        <h3>Automatic Sorting</h3>
+        <p>Once the AI identifies the waste type, the bin's internal mechanism opens the <strong>correct flap automatically</strong> — directing the waste into the right compartment. No manual sorting needed.</p>
+        <div class="bin-compartments">
+          <div class="comp" style="border-color:#00ff88;color:#00ff88;"><i class="fas fa-recycle"></i><span>Plastic</span></div>
+          <div class="comp" style="border-color:#00ff88;color:#88ff44;"><i class="fas fa-leaf"></i><span>Organic</span></div>
+          <div class="comp" style="border-color:#ff3355;color:#ff3355;"><i class="fas fa-biohazard"></i><span>Hazardous</span></div>
+          <div class="comp" style="border-color:#00e5ff;color:#00e5ff;"><i class="fas fa-hammer"></i><span>Metal</span></div>
+        </div>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-satellite-dish"></i></div>
+        <h3>IoT Sensor Update</h3>
+        <p>An <strong>ultrasonic sensor</strong> inside the bin continuously measures the fill level. This data is transmitted in real time to the cloud server via a GSM module. An alert is triggered automatically when the bin reaches 80% capacity.</p>
+        <div class="sensor-bar-demo">
+          <div class="sbd-label">Fill Level</div>
+          <div class="sbd-bar"><div class="sbd-fill" style="width:72%;background:linear-gradient(90deg,#00ff88,#ffcc00);"></div></div>
+          <div class="sbd-pct">72%</div>
+        </div>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fas fa-truck"></i></div>
+        <h3>Smart Collection</h3>
+        <p>Collection trucks follow an <strong>AI-optimized route</strong>, visiting only bins that are nearly full. Empty bins are automatically skipped — saving fuel and keeping the city cleaner.</p>
+        <div class="route-demo">
+          <span class="rdot green"><i class="fas fa-trash"></i> 95%</span>
+          <span class="rarrow">→</span>
+          <span class="rdot yellow"><i class="fas fa-trash"></i> 80%</span>
+          <span class="rarrow">→</span>
+          <span class="rdot gray"><i class="fas fa-trash"></i> 20% ✓ Skip</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ IMPACT PAGE ══ -->
+  <div id="page-impact" class="page-section inner-page" style="display:none;">
+    <div class="inner-hero">
+      <div class="inner-tag"><i class="fas fa-globe"></i> Impact</div>
+      <h2>The Real-World <span class="g">Impact of SmartBin AI</span></h2>
+      <p>Numbers that demonstrate how much of a difference this technology makes across our cities.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card" style="--ac:#00ff88;">
+        <div class="ac-icon"><i class="fas fa-trash-alt"></i></div>
+        <div class="ac-num">2,457</div>
+        <div class="ac-label">Smart Bins Deployed</div>
+        <p>A total of 2,457 IoT-enabled smart bins have been installed across the city, operating continuously 24 hours a day, 7 days a week.</p>
+      </div>
+      <div class="impact-card" style="--ac:#00e5ff;">
+        <div class="ac-icon"><i class="fas fa-leaf"></i></div>
+        <div class="ac-num">5.3 Tons</div>
+        <div class="ac-label">Waste Recycled Monthly</div>
+        <p>Every month, 5.3 tons of waste is properly sorted and recycled through the system — diverting it away from landfills and back into productive use.</p>
+      </div>
+      <div class="impact-card" style="--ac:#ffcc00;">
+        <div class="ac-icon"><i class="fas fa-gas-pump"></i></div>
+        <div class="ac-num">38%</div>
+        <div class="ac-label">Fuel Saved</div>
+        <p>Smart route optimization has reduced fuel consumption by collection trucks by 38%, lowering operational costs and reducing vehicle emissions.</p>
+      </div>
+      <div class="impact-card" style="--ac:#ff3355;">
+        <div class="ac-icon"><i class="fas fa-smog"></i></div>
+        <div class="ac-num">12 Tons</div>
+        <div class="ac-label">CO₂ Emissions Reduced</div>
+        <p>Through optimized collection and increased recycling, the system prevents approximately 12 tons of CO₂ emissions from entering the atmosphere each year.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ABOUT US PAGE ══ -->
+  <div id="page-about" class="page-section inner-page" style="display:none;">
+    <div class="inner-hero">
+      <div class="inner-tag"><i class="fas fa-users"></i> About Us</div>
+      <h2>SmartBin AI — <span class="g">Project Introduction</span></h2>
+      <p>An innovative waste management solution that leverages AI and IoT to make cities cleaner, smarter, and more sustainable.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card about-main">
+        <div class="about-icon"><i class="fas fa-lightbulb"></i></div>
+        <h3>Project Vision</h3>
+        <p>SmartBin AI is a student-led innovation designed to tackle a very real problem: <strong>waste management in Indian cities is largely inefficient.</strong> Sanitation workers collect bins without knowing which ones are actually full — some overflow onto the streets while others are emptied when barely used. Our system solves this with AI and IoT, making every collection decision data-driven.</p>
+        <p style="margin-top:14px;">Our goal is to deploy this technology across <strong>50 smart cities by 2030</strong> and push the national waste recycling rate above 70%.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon" style="color:#00e5ff;background:rgba(0,229,255,0.1);border-color:rgba(0,229,255,0.3);"><i class="fas fa-microchip"></i></div>
+        <h3>Technology Stack</h3>
+        <ul class="tech-list">
+          <li><i class="fas fa-check"></i> Ultrasonic &amp; Weight Sensors (IoT)</li>
+          <li><i class="fas fa-check"></i> AI/ML Image Classification (Waste Type)</li>
+          <li><i class="fas fa-check"></i> GSM + WiFi Cloud Connectivity</li>
+          <li><i class="fas fa-check"></i> Solar Powered — Off-grid Ready</li>
+          <li><i class="fas fa-check"></i> Real-time Web Dashboard</li>
+          <li><i class="fas fa-check"></i> Mobile Alert System (SMS + App)</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <div class="about-icon" style="color:#ffcc00;background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.3);"><i class="fas fa-trophy"></i></div>
+        <h3>Project Achievements</h3>
+        <ul class="tech-list">
+          <li><i class="fas fa-star"></i> Smart India Hackathon Finalist</li>
+          <li><i class="fas fa-star"></i> Best Innovation Award — Tech Fest 2024</li>
+          <li><i class="fas fa-star"></i> Supported by Swachh Bharat Mission</li>
+          <li><i class="fas fa-star"></i> Pilot currently running in Bhopal, MP</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <div class="about-icon" style="color:#ff3355;background:rgba(255,51,85,0.1);border-color:rgba(255,51,85,0.3);"><i class="fas fa-users"></i></div>
+        <h3>Team SmartBin AI</h3>
+        <p>We are a team of passionate engineering students committed to solving real-world problems through technology. Our team includes hardware engineers, AI developers, and UI/UX designers working together toward a cleaner future.</p>
+        <div class="contact-row">
+          <span><i class="fas fa-envelope"></i> team@smartbinai.in</span>
+          <span><i class="fas fa-map-marker-alt"></i> Bhopal, MP, India</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- end #page-about -->
+
+  </main>
+</div>
+
+
+
+<script src="./js/main.js"></script>
+</body>
+</html>
